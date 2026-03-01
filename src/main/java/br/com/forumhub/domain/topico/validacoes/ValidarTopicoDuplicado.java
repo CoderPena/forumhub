@@ -15,8 +15,7 @@ public class ValidarTopicoDuplicado implements ValidaCadastroTopico {
     @Override
     public void validar(DadosCadastroTopico dados) {
         if (repository.existsByMensagemAndTitulo(dados.mensagem(), dados.titulo())){
-            throw new ValidacaoException("""
-                    Tópico existente já encontrado.""");
+            throw new ValidacaoException("Este tópico já se encontra cadastrado.");
         }
     }
 }

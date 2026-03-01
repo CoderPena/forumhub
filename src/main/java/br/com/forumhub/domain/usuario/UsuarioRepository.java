@@ -5,13 +5,9 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
-    // Verifica se um usuário existe pelo seu ID
     boolean existsUsuarioByIdAndAtivoTrue(Long id);
 
-    // Procura o login de um usuário pelo seu Email
-    // e condição de estar ativo no sistema
     UserDetails findByEmailAndAtivoTrue(String login);
 
-    // Verifica se já existe um usuário com o email
     boolean existsByEmail (String email);
 }

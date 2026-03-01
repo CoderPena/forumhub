@@ -28,22 +28,15 @@ public class AutenticacaoController {
     @Autowired
     private TokenService tokenService;
 
-    // ==== LOGIN DE USUÁRIO CADASTRADO ====
+    // ******* LOGIN DE USUÁRIO CADASTRADO *******
     @PostMapping
     public ResponseEntity login(@RequestBody @Valid DadosLoginUsuario dados) {
 
         System.out.println("LOG: ENTROU NO LOGIN CONTROLLER");
 
-        // Transforma num objeto de autenticação para efetuar o login
         var tokenAutenticacao = new UsernamePasswordAuthenticationToken(dados.login(), dados.senha());
-
-        // Autentica os dados enviados, com base no repositório da aplicação
         var autenticacao = manager.authenticate(tokenAutenticacao);
-
-        // Gera o Token JWT com os dados de usuário
         var tokenJWT = tokenService.gerarToken((Usuario) autenticacao.getPrincipal());
-
-        // Retorna o token para o usuário junto do cód. 200
         return ResponseEntity.ok(new DadosToken(tokenJWT));
     }
 

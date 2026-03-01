@@ -20,7 +20,7 @@ public class TokenService {
     @Value("${api.security.token.jwt}")
     private String secret;
 
-    // ==== GERA TOKEN JWT ====
+    // ******* GERA TOKEN JWT *******
     public String gerarToken(Usuario usuario){
 
         // Declaração do token
@@ -43,7 +43,7 @@ public class TokenService {
         return token;
     }
 
-    // ==== VALIDA E RETORNA O USUÁRIO DO TOKEN ====
+    // ******* VALIDA E RETORNA O USUÁRIO DO TOKEN *******
     public String validarToken(String tokenJwt){
         try {
             // Cria o algoritmo JWT secreto
@@ -62,7 +62,7 @@ public class TokenService {
         }
     }
 
-    // ==== GERAR DATA DE EXPIRAÇÃO DUAS HORAS DEPOIS DA GERAÇÃO DO TOKEN ====
+    // ******* GERAR DATA DE EXPIRAÇÃO DUAS HORAS DEPOIS DA GERAÇÃO DO TOKEN ====
     private Instant gerarExpiracao(){
         return LocalDateTime.now().plusHours(2).toInstant(ZoneOffset.of("-03:00"));
     }

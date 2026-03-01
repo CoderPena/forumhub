@@ -5,7 +5,7 @@ public record DadosDetalhamentoUsuario(
         String nome,
         String email
 ) {
-    // ==== CRIA DETALHES COM BASE NO USUÁRIO ====
+    // ******* CRIA DETALHES COM BASE NO USUÁRIO *******
     public DadosDetalhamentoUsuario(Usuario dados){
         this(dados.getId(), dados.getNome(), dados.getEmail());
     }

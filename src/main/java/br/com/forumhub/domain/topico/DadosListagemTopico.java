@@ -9,7 +9,7 @@ public record DadosListagemTopico(
         String curso
 ) {
 
-    // ==== CRIA UMA LISTAGEM COM BASE NO TOPICO ====
+    // ******* CRIA UMA LISTAGEM *******
     public DadosListagemTopico(Topico dados){
         this(
                 dados.getTitulo(),

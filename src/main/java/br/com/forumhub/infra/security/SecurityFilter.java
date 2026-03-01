@@ -23,7 +23,7 @@ public class SecurityFilter extends OncePerRequestFilter {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    // ==== PARA CADA REQUISIÇÃO FAÇA ESTE FILTRO ====
+    // ******* PARA CADA REQUISIÇÃO FAÇA ESTE FILTRO *******
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
@@ -63,7 +63,7 @@ public class SecurityFilter extends OncePerRequestFilter {
     }
 
 
-    // ==== RECUPERAR TOKEN DA REQUISIÇÃO ====
+    // ******* RECUPERAR TOKEN DA REQUISIÇÃO *******
     private String recuperarToken(HttpServletRequest http){
         // Recupera o token do cabeçalho de authorization
         var cabecalhoDeAutorizacao = http.getHeader("Authorization");

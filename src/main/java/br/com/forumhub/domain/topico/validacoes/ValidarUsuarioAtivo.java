@@ -15,7 +15,7 @@ public class ValidarUsuarioAtivo implements ValidaCadastroTopico{
     @Override
     public void validar(DadosCadastroTopico dados) {
         if (!usuarioRepository.existsUsuarioByIdAndAtivoTrue(dados.idUsuario())) {
-            throw new ValidacaoException("Usuário inativo no sistema.");
+            throw new ValidacaoException("Este usuário se encontra inativo no sistema.");
         }
     }
 }

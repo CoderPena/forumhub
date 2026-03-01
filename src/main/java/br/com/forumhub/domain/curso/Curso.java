@@ -33,7 +33,7 @@ public class Curso {
         this.categoria = dados.categoria();
     }
 
-    // ==== ALTERAR DADOS DO CURSO / NOME ====
+    // ******* ALTERAR DADOS DO CURSO / NOME *******
     public void atualizar(DadosAlterarCurso dados) {
         if (dados.nome()!=null){
             this.nome = dados.nome();

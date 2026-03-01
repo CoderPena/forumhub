@@ -1,269 +1,159 @@
 # 📘 ForumHub API
 
-Documentação oficial da API REST do microserviço ForumHub.
+API REST desenvolvida com **Spring Boot** para gerenciamento de
+usuários, tópicos e cursos em um sistema de fórum.
 
 ------------------------------------------------------------------------
 
-# 🔎 Visão Geral
+## 🚀 Sobre o Projeto
 
--   Base URL: http://localhost:8080
--   Content-Type: application/json
--   Arquitetura: REST
--   Persistência: JPA / Hibernate
--   Banco: Relacional
--   Paginação: Spring Pageable
--   Autenticação: Login via endpoint dedicado
+O **ForumHub API** é um projeto desenvolvido com foco em boas práticas
+de arquitetura REST, autenticação com JWT, separação em camadas
+(Controller, Service, Repository) e persistência com JPA/Hibernate.
 
-------------------------------------------------------------------------
+Este projeto tem como objetivo demonstrar:
 
-# 🏗️ Arquitetura do Microserviço
-
-    Cliente (Web/Mobile/Postman)
-                |
-                v
-    +--------------------------------+
-    |        ForumHub API (MS)       |
-    |         Spring Boot            |
-    +--------------------------------+
-       |            |            |
-       v            v            v
-    Usuarios     Topicos       Cursos
-    Controller   Controller    Controller
-       |            |            |
-       v            v            v
-    Usuarios     Topicos       Cursos
-    Repository   Repository    Repository
-                |
-                v
-            Banco de Dados
-            (Relacional)
-
-## 1️⃣ POST /usuarios
-
-### ➜ Criação de usuário
-
-### Request
-
-``` json
-{
-  "nome": "Marcelo Pena",
-  "email": "marcelo@email.com",
-  "senha": "123456"
-}
-```
-
-### Response 201
-
-``` json
-{
-  "id": 1,
-  "nome": "Marcelo Pena",
-  "email": "marcelo@email.com",
-  "ativo": true
-}
-```
+-   Construção de API REST com Spring Boot
+-   Implementação de autenticação e autorização
+-   Validação de dados
+-   Tratamento global de exceções
+-   Estruturação de projeto em camadas
+-   Uso de DTOs para entrada e saída de dados
 
 ------------------------------------------------------------------------
 
-## 2️⃣ GET /login
+## 🛠️ Tecnologias Utilizadas
 
-### ➜ Autenticar usuário e autorizar acessos
-
-### Request (exemplo)
-
-``` json
-{
-  "email": "marcelo@email.com",
-  "senha": "123456"
-}
-```
-
-### Response 200
-
-``` json
-{
-  "token": "jwt.token.exemplo",
-  "tipo": "Bearer"
-}
-```
+-   Java 17
+-   Spring Boot 3.x
+-   Spring Security
+-   JWT (JSON Web Token)
+-   JPA / Hibernate
+-   Maven
+-   Banco de Dados configurável via application.properties
 
 ------------------------------------------------------------------------
 
-## 3️⃣ GET /topicos
+## 🏗️ Arquitetura
 
-### ➜ Listar todos os tópicos
+O projeto segue arquitetura em camadas:
 
-Query Params: - page - size - sort
+Controller → Service → Repository → Database
 
-### Response 200
-
-``` json
-{
-  "content": [
-    {
-      "id": 10,
-      "titulo": "Erro ao subir aplicação",
-      "status": "ABERTO"
-    }
-  ],
-  "totalElements": 1,
-  "totalPages": 1
-}
-```
+-   **Controller**: Camada responsável pelos endpoints HTTP
+-   **Service**: Regras de negócio
+-   **Repository**: Comunicação com banco via JPA
+-   **DTOs**: Objetos de transferência para entrada/saída
+-   **Exception Handler**: Tratamento centralizado de erros
 
 ------------------------------------------------------------------------
 
-## 4️⃣ POST /topicos
+## 🔐 Autenticação
 
-### ➜ Publicar tópico
+A autenticação é realizada via **JWT (Bearer Token)**.
 
-### Request
+### Fluxo:
 
-``` json
-{
-  "titulo": "Erro ao subir aplicação",
-  "mensagem": "Aplicação não sobe no servidor",
-  "autorId": 1,
-  "cursoId": 1
-}
-```
+1.  Criar usuário
+2.  Realizar login
+3.  Receber token JWT
+4.  Utilizar o token no header das requisições protegidas
 
-### Response 201
+Header obrigatório:
 
-``` json
-{
-  "id": 10,
-  "titulo": "Erro ao subir aplicação",
-  "mensagem": "Aplicação não sobe no servidor",
-  "status": "ABERTO",
-  "dataCriacao": "2026-03-01T10:00:00"
-}
-```
+Authorization: Bearer `<seu_token>`{=html}
 
 ------------------------------------------------------------------------
 
-## 5️⃣ GET /topicos/{id}
+## ▶️ Como Executar o Projeto
 
-### ➜ Listar tópico por id
+### 1️⃣ Clonar o repositório
 
-### Response 200
+git clone `<URL_DO_REPOSITORIO>`{=html} cd forumhub
 
-``` json
-{
-  "id": 10,
-  "titulo": "Erro ao subir aplicação",
-  "mensagem": "Aplicação não sobe no servidor",
-  "status": "ABERTO",
-  "autor": "Marcelo Pena",
-  "curso": "Java Avançado",
-  "dataCriacao": "2026-03-01T10:00:00"
-}
-```
+### 2️⃣ Configurar o banco de dados
 
-------------------------------------------------------------------------
+Editar o arquivo:
 
-## 6️⃣ PUT /topicos/{id}
+src/main/resources/application.properties
 
-### ➜ Atualizar tópico
+Configure as credenciais do banco de dados conforme seu ambiente.
 
-### Request
+### 3️⃣ Executar a aplicação
 
-``` json
-{
-  "titulo": "Erro atualizado",
-  "mensagem": "Agora apresenta erro 500"
-}
-```
+mvn spring-boot:run
 
-### Response 200
+Ou gerar o jar:
 
-``` json
-{
-  "id": 10,
-  "titulo": "Erro atualizado",
-  "mensagem": "Agora apresenta erro 500",
-  "status": "ABERTO"
-}
-```
+mvn clean package java -jar target/forumhub.jar
+
+A aplicação será iniciada em:
+
+http://localhost:8080
 
 ------------------------------------------------------------------------
 
-## 7️⃣ DELETE /topicos/{id}
+## 📡 Endpoints
 
-### ➜ Deletar tópico
+### 👤 Usuários
 
-Response: 204 - Sem conteúdo
-
-------------------------------------------------------------------------
-
-# 📎 ROTAS ADICIONAIS
-
-------------------------------------------------------------------------
-
-## Cursos
-
-### POST /cursos
-
-Criar curso
-
-### GET /cursos/{id}
-
-Detalhar curso
-
-### GET /cursos
-
-Listar cursos (paginado)
-
-### PUT /cursos
-
-Alterar curso
+-   POST /usuarios
+-   GET /usuarios
+-   GET /usuarios/{id}
+-   PUT /usuarios/{id}
+-   DELETE /usuarios/{id}
 
 ------------------------------------------------------------------------
 
-## Usuários
+### 📝 Tópicos
 
-### GET /usuarios/{id}
-
-Detalhar usuário
-
-### PUT /usuarios
-
-Alterar usuário
-
-### DELETE /usuarios/{id}
-
-Deleção lógica de usuário
+-   POST /topicos
+-   GET /topicos
+-   GET /topicos/{id}
+-   PUT /topicos/{id}
+-   DELETE /topicos/{id}
 
 ------------------------------------------------------------------------
 
-# ⚠️ Tratamento de Erros
+### 📚 Cursos
 
-### Exemplo 400
-
-``` json
-{
-  "erro": "Mensagem de erro detalhada"
-}
-```
-
-### Exemplo 409
-
-``` json
-{
-  "erro": "Email já cadastrado na aplicação."
-}
-```
+-   POST /cursos
+-   GET /cursos
+-   GET /cursos/{id}
+-   PUT /cursos/{id}
+-   DELETE /cursos/{id}
 
 ------------------------------------------------------------------------
 
-# 📌 Observações Técnicas
+## ⚠️ Tratamento de Erros
 
--   Exclusão de usuário é lógica (campo `ativo`)
--   Tópicos são removidos fisicamente
--   Paginação padrão: size=10
--   Ordenação padrão definida nos controllers
+A API possui tratamento global de exceções retornando:
+
+-   400 -- Bad Request
+-   401 -- Unauthorized
+-   403 -- Forbidden
+-   404 -- Not Found
+-   500 -- Internal Server Error
+
+Respostas seguem padrão JSON estruturado.
 
 ------------------------------------------------------------------------
 
-Autor: ForumHub API\
-Versão: 2.0.0
+## 📌 Boas Práticas Implementadas
+
+-   Separação clara de responsabilidades
+-   Uso de DTOs
+-   Validações com Bean Validation
+-   Tratamento centralizado de exceções
+-   Segurança com Spring Security + JWT
+-   Padrões REST
+
+------------------------------------------------------------------------
+
+## 👨‍💻 Autor
+
+Desenvolvido por Marcelo Pena
+
+------------------------------------------------------------------------
+
+📅 Documento gerado em 01/03/2026

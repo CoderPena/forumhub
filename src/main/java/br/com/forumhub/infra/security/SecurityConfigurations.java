@@ -22,7 +22,7 @@ public class SecurityConfigurations {
     @Autowired
     private SecurityFilter filtroDeSeguranca;
 
-    // ==== CONFIGURAÇÕES DE SEGURANÇA ====
+    // ******* CONFIGURAÇÕES DE SEGURANÇA *******
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http.csrf(AbstractHttpConfigurer::disable)
@@ -49,13 +49,13 @@ public class SecurityConfigurations {
                 .build();
     }
 
-    // ==== RETORNO SEGURO DE GERENTE DE AUTENTICAÇÃO ====
+    // ******* RETORNO SEGURO DE GERENTE DE AUTENTICAÇÃO *******
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
         return configuration.getAuthenticationManager();
     }
 
-    // == ENCRIPTADOR PARA SENHAS ====
+    // ******* ENCRIPTADOR PARA SENHAS ====
     @Bean
     public PasswordEncoder encriptador() {
         return new BCryptPasswordEncoder();

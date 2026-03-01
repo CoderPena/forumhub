@@ -35,12 +35,9 @@ public class Topico {
     private Curso curso;
 
 
-    //private List<Resposta> respostas;
-
-    // ==== ATUALIZAR DADOS ====
+    // ******* ATUALIZAR DADOS DO TOPICO *******
     public void atualizar (DadosAtualizacaoTopico dados){
 
-        // Se algum campo não for em branco, atualiza por este campo
         if (dados.titulo() != null) {
             this.titulo = dados.titulo();
         }

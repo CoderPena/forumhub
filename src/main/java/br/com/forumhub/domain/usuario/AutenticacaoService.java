@@ -13,14 +13,15 @@ public class AutenticacaoService implements UserDetailsService {
     @Autowired
     private UsuarioRepository repository;
 
-    // ==== SERVIÇO DE BUSCA DE USUÁRIO POR LOGIN VALIDADO ====
+    // ******* SERVIÇO DE BUSCA DE USUÁRIO POR LOGIN VALIDADO *******
     @Override
     public UserDetails loadUserByUsername(String login)
             throws UsernameNotFoundException {
 
         var usuario = repository.findByEmailAndAtivoTrue(login);
 
-        ///////////////////////
+        //////////////////////
+        // ESTE EH UM TRECHO DE TESTE DE AUTENTICACAO - eliminar no DEPLOY
         System.out.println("LOG: Buscando usuário: " + login);
         var encoder = new BCryptPasswordEncoder();
         boolean confere = encoder.matches(
@@ -32,8 +33,9 @@ public class AutenticacaoService implements UserDetailsService {
         System.out.println("ESTÁ AQUI O HAH CORRETO:");
         System.out.println(new BCryptPasswordEncoder().encode("12345678"));
         //////////////////////
+
         if (usuario == null) {
-            throw new UsernameNotFoundException("Usuário não encontrado ou inativo");
+            throw new UsernameNotFoundException("Usuário com login não encontrado ou inativo");
         }
 
         return usuario;

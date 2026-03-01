@@ -19,7 +19,7 @@ public class CursoController {
     @Autowired
     private CursoRepository repository;
 
-    // ==== CRIAR CURSO ====
+    // ******* CRIAR CURSO *******
     @PostMapping
     @Transactional
     public ResponseEntity criarCurso(
@@ -37,7 +37,7 @@ public class CursoController {
         return ResponseEntity.created(uri).body(new DadosDetalhamentoCurso(curso));
     }
 
-    // ==== DETALHAR CURSO ====
+    // ******* DETALHAR CURSO *******
     @GetMapping("/{id}")
     public ResponseEntity detalharCurso(@PathVariable Long id) {
 
@@ -47,7 +47,7 @@ public class CursoController {
         return ResponseEntity.ok(new DadosDetalhamentoCurso(curso));
     }
 
-    // ==== LISTAR CURSOS ====
+    // ******* LISTAR CURSOS *******
     @GetMapping
     public ResponseEntity<Page<DadosListagemCurso>> listarCurso(
             @PageableDefault(sort = {"nome"}, size = 10, page = 0) Pageable page) {
@@ -60,27 +60,18 @@ public class CursoController {
         return ResponseEntity.ok(listaCursos);
     }
 
-    // ==== ALTERAR CURSO ====
+    // ******* ALTERAR CURSO *******
     @PutMapping
     @Transactional
     public ResponseEntity alterarCurso(@RequestBody @Valid DadosAlterarCurso dados) {
 
-        // Recupera o id da alteração
         Long id = dados.id();
-
-        // Recupera a referência do curso
         var cursoRef = repository.findById(id);
-
-        // Verifica se o curso existe
         if (cursoRef.isEmpty()) {
             throw new ValidacaoException("Curso inexistente no banco de dados");
         }
-
-        // Atualiza o curso com base nos dados recebidos
         var curso = cursoRef.get();
         curso.atualizar(dados);
-
-        // Retorna código 200 com os dados atualizados
         return ResponseEntity.ok(new DadosDetalhamentoCurso(curso));
     }
 }

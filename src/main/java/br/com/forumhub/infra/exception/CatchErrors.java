@@ -13,14 +13,14 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 @RestControllerAdvice
 public class CatchErrors {
 
-    // ==== NOT FOUND ====
+    // ******* NOT FOUND *******
     @ExceptionHandler(EntityNotFoundException.class)
     public ResponseEntity tratarErro404(){
         // Retorna um erro 404
         return ResponseEntity.notFound().build();
     }
 
-    // ==== CAMPO INVÁLIDO ====
+    // ******* CAMPO INVÁLIDO *******
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity tratarErro400(MethodArgumentNotValidException ex){
 
@@ -34,20 +34,20 @@ public class CatchErrors {
         );
     }
 
-    // ==== TIPO INVÁLIDO NA REQUISIÇÃO ====
+    // ******* TIPO INVÁLIDO NA REQUISIÇÃO *******
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity tipoInvalidoNaRequisicao(){
         return ResponseEntity.badRequest().body("Tipo inválido na requisição.");
     }
 
-    // ==== ERRO DE VALIDAÇÃO ====
+    // ******* ERRO DE VALIDAÇÃO ====
     @ExceptionHandler(ValidacaoException.class)
     public ResponseEntity erroDeValidacao(ValidacaoException ex){
         // Para caso erro de validação encontrado, retorna a sua mensagem
         return ResponseEntity.badRequest().body(ex.getMessage());
     }
 
-    // ==== BODY FALTANTE ====
+    // ******* BODY FALTANTE ====
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity bodyEstaFaltando(HttpMessageNotReadableException ex){
 
