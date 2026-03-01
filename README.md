@@ -16,7 +16,7 @@ Documentação oficial da API REST do microserviço ForumHub.
 
 ------------------------------------------------------------------------
 
-# 🏗️ Arquitetura do Microserviço (ASCII)
+# 🏗️ Arquitetura do Microserviço
 
     Cliente (Web/Mobile/Postman)
                 |
